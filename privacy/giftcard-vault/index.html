@@ -30,7 +30,7 @@
         <p class="pp-sub">Gift Card Vault for Android and iPhone</p>
       </div>
     </div>
-    <p class="pp-date">Last updated 3 October 2026</p>
+    <p class="pp-date">Last updated 21 November 2026</p>
   </header>
 
   <div class="pp-lede">
@@ -55,7 +55,9 @@
   <section class="pp-sec">
     <h2>What leaves your device</h2>
     <p>
-      Nothing. The app makes no network requests of any kind.
+      Nothing. The app makes no network requests of its own. The only
+      exception is a purchase, described under <i>Plans and purchases</i>
+      below, which is handled entirely by the App Store or Google Play.
     </p>
     <p>
       The only way information leaves your phone is if you use the
@@ -112,22 +114,58 @@
   </section>
 
   <section class="pp-sec">
+    <h2>From a screenshot</h2>
+    <p>
+      You can pick a screenshot of a voucher instead of scanning it. Your
+      phone's own photo picker opens and the app receives <b>only the one
+      picture you choose</b> &mdash; it cannot see the rest of your photos, so
+      no photo-library permission is asked for. The picture is read on your
+      phone and not kept.
+    </p>
+  </section>
+
+  <section class="pp-sec">
+    <h2>Plans and purchases</h2>
+    <p>
+      Every feature is free for the first 30 days. After that the app offers
+      Gift Card Vault Premium as a yearly auto-renewing subscription or a
+      one-time Lifetime purchase. Payment, renewal, cancellation and refunds
+      are handled entirely by the <b>App Store</b> (iPhone) or <b>Google
+      Play</b> (Android) under their own terms and privacy policies.
+    </p>
+    <p>
+      We never receive your name, Apple ID, Google account or payment details.
+      The app only asks the store whether this account has an active plan,
+      and <b>Restore Purchases</b> asks it again on request. The start date of
+      your free month is kept on the phone (in the iPhone Keychain or the app's
+      private storage) and is not sent anywhere.
+    </p>
+  </section>
+
+  <section class="pp-sec">
     <h2>Permissions</h2>
     <p>
       The app asks for only two things, each for one purpose:
     </p>
     <ul>
-      <li><b>Camera</b> &mdash; only for scanning, as described above. Android
-        asks you the first time you tap <i>Start scanning</i>; if you say no,
-        everything else works and you can type cards in instead.</li>
-      <li><b>Fingerprint</b> &mdash; only to show your phone's own fingerprint
-        prompt if you turn on fingerprint unlock. Your fingerprint never
-        reaches the app; Android only tells it whether the match succeeded.</li>
+      <li><b>Camera</b> &mdash; only for scanning, as described above. Your
+        phone asks you the first time you tap <i>Start scanning</i>; if you say
+        no, everything else works and you can type cards in instead. You can
+        change your answer later in Android's app permissions or in the
+        iPhone's Settings &rsaquo; Gift Card Vault.</li>
+      <li><b>Fingerprint, Face ID or Touch ID</b> &mdash; only to show your
+        phone's own prompt if you turn on that unlock in Settings. Your
+        fingerprint or face never reaches the app; the phone only tells it
+        whether the match succeeded. Your master password is then kept in the
+        phone's secure store (the Keychain on iPhone) and released only on a
+        match. Turning the feature off deletes it.</li>
     </ul>
     <p>
-      No internet, no storage, no contacts, no location. The app has no
-      internet permission at all, so nothing the camera sees could leave your
-      phone even if the app tried.
+      No storage, contacts, location or tracking permission, on either
+      platform. On Android the app has no internet permission at all, so
+      nothing the camera sees could leave your phone even if the app tried.
+      On iPhone, where apps are not given an internet permission to decline,
+      the app simply makes no network requests.
     </p>
   </section>
 
