@@ -1394,3 +1394,11 @@ main > .tools:first-child { padding-top: 14px; }
 
 /* the hub arrives still: panels fade in, icons don't each slide up */
 .js .tools .card, .js .tools .card.in { opacity: 1; transform: none; transition: border-color .4s var(--ease); }
+
+/* Policy links under the footer (Razorpay needs them reachable from home). */
+.legal-links {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+  margin-top: 18px; font-size: 13px; color: var(--muted);
+}
+.legal-links a { color: var(--muted); text-decoration: none; transition: color .25s var(--ease); }
+.legal-links a:hover { color: var(--fg, #1d1d1f); }
