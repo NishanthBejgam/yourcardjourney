@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BlinkDeal Autopilot Pro — ₹199 lifetime · YourCardJourney</title>
+  <meta name="description" content="BlinkDeal Autopilot is a Chrome extension that checks out a BlinkDeal gold coin on Myntra in seconds. Autopilot Pro: ₹199 once, yours for life." />
+  <link rel="icon" type="image/svg+xml" href="../privacy/blinkdeal-autopilot/icon.svg" />
+  <link rel="preconnect" href="https://rsms.me/" />
+  <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
+  <link rel="stylesheet" href="../styles.css?v=202612011200" />
+  <link rel="stylesheet" href="../privacy/privacy.css" />
+  <style>
+    :root { --ap: #0a8f5b; --ap-2: #12b76a; --ap-soft: #e9f8f1; }
+    @media (prefers-color-scheme: dark) { :root { --ap: #2fd08a; --ap-2: #2fd08a; --ap-soft: rgba(47,208,138,.12); } }
+
+    .ap-hero { display: flex; flex-direction: column; gap: 18px; }
+    .ap-hero .pp-mark { width: 64px; height: 64px; border-radius: 18px; box-shadow: 0 14px 30px -14px rgba(10,143,91,.75); }
+    .ap-hero h1 { font-size: clamp(30px, 5vw, 42px); }
+    .ap-hero h1 em { font-style: normal; background: linear-gradient(120deg, #12b76a, #0a8f5b 60%, #05603d); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .ap-lead { font-size: 17.5px; line-height: 1.6; color: var(--ink-2); max-width: 600px; }
+
+    .ap-price {
+      position: relative; overflow: hidden;
+      display: grid; grid-template-columns: auto 1fr; gap: 6px 26px; align-items: center;
+      padding: 26px 26px 24px; border-radius: 24px;
+      color: #fff; background: linear-gradient(135deg, #12b76a 0%, #0a8f5b 55%, #05603d 100%);
+      box-shadow: 0 24px 50px -26px rgba(10,143,91,.8);
+    }
+    .ap-price::after {
+      content: ""; position: absolute; inset: -40% -10% auto auto; width: 60%; height: 180%;
+      background: linear-gradient(100deg, transparent, rgba(255,255,255,.16), transparent);
+      transform: rotate(18deg); animation: ap-sheen 5.5s var(--ease) infinite;
+    }
+    @keyframes ap-sheen { 0%, 55% { translate: -260% 0; } 100% { translate: 160% 0; } }
+    @media (prefers-reduced-motion: reduce) { .ap-price::after { animation: none; display: none; } }
+    .ap-amount { font-size: 56px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+    .ap-amount small { font-size: 22px; font-weight: 700; opacity: .85; vertical-align: top; margin-right: 2px; }
+    .ap-plan b { display: block; font-size: 18px; letter-spacing: -0.01em; }
+    .ap-plan span { opacity: .85; font-size: 14.5px; }
+    .ap-ticks { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; list-style: none; padding: 0; }
+    .ap-ticks li { padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.16); font-size: 13.5px; font-weight: 600; }
+
+    .ap-steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; counter-reset: s; }
+    .ap-steps li { counter-increment: s; padding: 16px 16px 16px 54px; position: relative; border: 1px solid var(--line); border-radius: 18px; font-size: 15px; line-height: 1.55; }
+    .ap-steps li::before {
+      content: counter(s); position: absolute; left: 16px; top: 15px;
+      width: 26px; height: 26px; border-radius: 9px; display: grid; place-items: center;
+      font-weight: 800; font-size: 13px; color: var(--ap); background: var(--ap-soft);
+    }
+    .ap-steps b { display: block; font-weight: 650; margin-bottom: 2px; }
+    @media (max-width: 600px) { .ap-steps { grid-template-columns: 1fr; } .ap-amount { font-size: 46px; } }
+
+    .ap-get { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .ap-btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 999px;
+      font-weight: 700; font-size: 15px; text-decoration: none; color: #fff;
+      background: linear-gradient(135deg, #12b76a, #067148); box-shadow: 0 12px 26px -14px rgba(10,143,91,.9);
+      transition: transform .2s var(--ease), filter .2s;
+    }
+    .ap-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .ap-btn.ghost { background: none; color: var(--ap); box-shadow: none; border: 1px solid var(--line-2); }
+    .pp-sec .ap-note { font-size: 14px; color: var(--muted); }
+  </style>
+</head>
+<body>
+
+<main class="pp">
+
+  <a class="pp-back" href="../">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    YourCardJourney
+  </a>
+
+  <header class="ap-hero">
+    <span class="pp-mark pp-mark-ap" aria-hidden="true">
+      <img src="../privacy/blinkdeal-autopilot/icon.svg" width="64" height="64" alt="" />
+    </span>
+    <h1>BlinkDeal <em>Autopilot</em></h1>
+    <p class="ap-lead">
+      A Chrome extension that checks out a BlinkDeal gold coin on Myntra in
+      seconds. BlinkDeals last only minutes; Autopilot does the clicking so you
+      don't miss them. You always enter the bank OTP yourself.
+    </p>
+  </header>
+
+  <section class="ap-price" aria-label="Price">
+    <div class="ap-amount"><small>₹</small>199</div>
+    <div class="ap-plan">
+      <b>Autopilot Pro · Lifetime</b>
+      <span>Pay once. No subscription, no renewals.</span>
+    </div>
+    <ul class="ap-ticks">
+      <li>Instant licence key</li>
+      <li>Up to 3 Chrome profiles</li>
+      <li>All future updates</li>
+      <li>7-day full refund</li>
+    </ul>
+  </section>
+
+  <section class="pp-sec">
+    <h2>What Autopilot does</h2>
+    <ol class="ap-steps">
+      <li><b>Press Auto on the board</b>Next to any live coin on the BlinkDeal board.</li>
+      <li><b>Bag and coupon</b>Adds the coin to your Myntra bag and applies the BlinkDeal code.</li>
+      <li><b>Price check</b>Stops if the price after the code doesn't match the board.</li>
+      <li><b>Card filled, you OTP</b>Fills your saved card on the payment page. You type the OTP and pay.</li>
+    </ol>
+  </section>
+
+  <section class="pp-sec">
+    <h2>How to buy</h2>
+    <p>
+      Install BlinkDeal Autopilot in Chrome, open it and press <b>Get Pro</b>.
+      You pay ₹199 on Razorpay's secure checkout (UPI, cards, net banking).
+      Your licence key appears straight away and is added to Autopilot
+      automatically; it is also shown on the thank-you page.
+    </p>
+    <div class="ap-get">
+      <a class="ap-btn" href="https://blinkdeal.yourcardjourney.store/">Open the BlinkDeal board</a>
+      <a class="ap-btn ghost" href="../contact/">Questions? Contact us</a>
+    </div>
+    <p class="ap-note">Your cards stay encrypted on your own computer and are never sent to us.</p>
+  </section>
+
+  <section class="pp-sec">
+    <h2>Good to know</h2>
+    <ul>
+      <li>A digital licence: nothing is shipped. Delivery is instant.</li>
+      <li>Lost your key? Recover it with the payment ID from your Razorpay receipt, or write to us.</li>
+      <li>Not working for you? Full refund within 7 days. See the <a href="../refunds/">refund policy</a>.</li>
+      <li>An independent tool by YourCardJourney, not affiliated with Myntra or PhonePe.</li>
+    </ul>
+  </section>
+
+  <footer class="pp-foot">
+    <a href="../terms/">Terms &amp; Conditions</a>
+    <span>·</span>
+    <a href="../refunds/">Refund &amp; Cancellation</a>
+    <span>·</span>
+    <a href="../contact/">Contact us</a>
+    <span>·</span>
+    <a href="../privacy/blinkdeal-autopilot/">Privacy policy</a>
+  </footer>
+
+</main>
+</body>
+</html>
