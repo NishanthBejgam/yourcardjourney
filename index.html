@@ -42,6 +42,13 @@ a{color:inherit;text-decoration:none}h1,h2,h3{margin:0}
 .top{position:sticky;top:0;z-index:5;height:58px;display:flex;align-items:center;gap:20px;padding:0 20px;background:var(--paper);border-bottom:2px solid var(--ink)}
 .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px;letter-spacing:-.03em;width:228px;flex:none}
 .search{flex:1;max-width:520px;height:38px;display:flex;align-items:center;gap:10px;padding:0 12px;border:2px solid var(--ink);border-radius:var(--r);background:var(--surface);color:var(--ink-3);font-weight:600;font-size:14px}
+.search{position:relative}.search:focus-within{box-shadow:var(--sh-sm);color:var(--ink)}
+.search input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-weight:600;color:var(--ink)}
+.search input::placeholder{color:var(--ink-3)}.search input::-webkit-search-cancel-button{display:none}
+.results{position:absolute;top:calc(100% + 8px);left:-2px;right:-2px;padding:6px;max-height:70vh;overflow:auto;box-shadow:var(--sh-lg);z-index:10}
+.hit{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:12px;padding:8px;border-radius:var(--r);cursor:pointer;color:var(--ink)}
+.hit.on,.hit:hover{background:color-mix(in srgb,var(--cat) 30%,transparent)}
+.hit .label{font-size:10px;white-space:nowrap}.none{margin:8px;font-weight:700;color:var(--ink-3)}
 .search kbd{margin-left:auto;font-family:var(--mono);font-size:11px;font-weight:800;border:2px solid var(--ink);border-radius:4px;padding:0 5px;color:var(--ink);background:var(--paper-2)}
 .tabs{display:flex;gap:4px;margin-left:auto}.tabs a{padding:6px 12px;border-radius:var(--r);font-weight:700;font-size:14px;cursor:pointer}
 .tabs a.on{background:var(--ink);color:var(--paper)}
@@ -161,7 +168,8 @@ div.feat{cursor:default}div.feat:hover{box-shadow:var(--sh);transform:none}div.r
 </style></head><body>
 <header class="top" id="top">
   <a class="brand" href="./"><span class="ti logo"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+CiAgPHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjQ2IiBoZWlnaHQ9IjQ2IiByeD0iMTMiIGZpbGw9IiMwYTBhMGIiLz4KICA8ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KICAgIDxyZWN0IHg9IjkiIHk9IjIwIiB3aWR0aD0iMjIiIGhlaWdodD0iMTUiIHJ4PSIzLjIiLz4KICAgIDxwYXRoIGQ9Ik05IDI1LjVoMjIiLz4KICAgIDxwYXRoIGQ9Ik0xNSAzMS41TDM2IDEyIi8+CiAgICA8cGF0aCBkPSJNMzYgMTJMMjkuNSAxMk0zNiAxMkwzNiAxOC41Ii8+CiAgPC9nPgo8L3N2Zz4K" alt=""></span><span>YourCardJourney</span></a>
-  <div class="search"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search 38 tools</span><kbd>⌘K</kbd></div>
+  <div class="search"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="q" type="search" autocomplete="off" placeholder="Search 38 tools" aria-label="Search tools"><kbd>⌘K</kbd>
+    <div class="results card" id="res" hidden></div></div>
   <nav class="tabs"><a class="on">Home</a><a>Live</a><a>Favourites</a></nav>
 </header>
 <div class="shell">
@@ -415,6 +423,29 @@ document.querySelectorAll('.sub-a').forEach(a=>a.addEventListener('click',ev=>{
   t.scrollIntoView({behavior:'smooth',block:'center'});
   t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash');
 }));
+// search: filters tools by name, description or problem; Enter / click jumps to the tile
+const q=document.getElementById('q'),res=document.getElementById('res');
+const items=[...document.querySelectorAll('.feat,.row')].map(el=>{const sec=el.closest('.cat');
+  return {el,name:el.querySelector('h3,b').textContent,desc:el.querySelector('.muted,small').textContent,
+   cat:sec.querySelector('h2').textContent.replace(/^\d+/,''),col:sec.style.getPropertyValue('--cat'),
+   icon:el.querySelector('.ti:not(.big)').outerHTML}});
+let hits=[],sel=0;
+function show(){const v=q.value.trim().toLowerCase();
+  if(!v){res.hidden=true;return}
+  hits=items.filter(i=>(i.name+' '+i.desc+' '+i.cat).toLowerCase().includes(v)).slice(0,8);sel=0;
+  res.innerHTML=hits.length?hits.map((h,n)=>`<button class="hit${n?'':' on'}" data-n="${n}" style="--cat:${h.col}">${h.icon}<span class="rt"><b>${h.name}</b><small>${h.desc}</small></span><span class="label">${h.cat}</span></button>`).join('')
+   :'<p class="none">No tool for that yet.</p>';
+  res.hidden=false}
+function go(h){if(!h)return;res.hidden=true;q.value='';q.blur();
+  h.el.scrollIntoView({behavior:'smooth',block:'center'});h.el.classList.remove('flash');void h.el.offsetWidth;h.el.classList.add('flash')}
+q.addEventListener('input',show);q.addEventListener('focus',show);
+q.addEventListener('keydown',ev=>{const b=res.querySelectorAll('.hit');
+  if(ev.key==='ArrowDown'||ev.key==='ArrowUp'){ev.preventDefault();if(!b.length)return;sel=(sel+(ev.key==='ArrowDown'?1:b.length-1))%b.length;b.forEach((x,n)=>x.classList.toggle('on',n===sel))}
+  else if(ev.key==='Enter')go(hits[sel]);else if(ev.key==='Escape'){res.hidden=true;q.blur()}});
+res.addEventListener('mousedown',ev=>{const b=ev.target.closest('.hit');if(b){ev.preventDefault();go(hits[+b.dataset.n])}});
+q.addEventListener('blur',()=>setTimeout(()=>res.hidden=true,100));
+addEventListener('keydown',ev=>{if((ev.metaKey||ev.ctrlKey)&&ev.key.toLowerCase()==='k'){ev.preventDefault();q.focus()}
+  else if(ev.key==='/'&&document.activeElement!==q){ev.preventDefault();q.focus()}});
 // keep the open group in sync with the section on screen
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)
   document.querySelectorAll('.side-d').forEach(d=>d.classList.toggle('here',d.dataset.k===x.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
