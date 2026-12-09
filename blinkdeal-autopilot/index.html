@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BlinkDeal Autopilot: one tap checks out the gold coin</title>
+<meta name="description" content="Chrome extension for the BlinkDeal board. One tap adds the gold coin to your Myntra bag, applies the code, checks every rupee and fills your card. You type the OTP.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="YourCardJourney">
+<meta property="og:title" content="BlinkDeal Autopilot">
+<meta property="og:description" content="BlinkDeals last minutes. Autopilot checks out the gold coin on Myntra in one tap: code applied, every rupee checked. You type the OTP.">
+<meta property="og:url" content="https://yourcardjourney.store/blinkdeal-autopilot/">
+<meta property="og:image" content="https://yourcardjourney.store/blinkdeal-autopilot/assets/launch.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BlinkDeal Autopilot">
+<meta name="twitter:description" content="BlinkDeals last minutes. Autopilot checks out the gold coin on Myntra in one tap. You type the OTP.">
+<meta name="twitter:image" content="https://yourcardjourney.store/blinkdeal-autopilot/assets/launch.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050b08; --panel:#0a1510; --text:#ecfbf3; --muted:#93ab9f; --dim:#5f7a6c;
+  --line:rgba(140,240,190,.10); --line2:rgba(140,240,190,.20);
+  --g1:#2ad38a; --g2:#12b76a; --g3:#0a8f5b; --g4:#05603d;
+  --gold:#f5c451; --gold2:#d99a1e; --red:#f2555a;
+  --grad:linear-gradient(135deg,#2ad38a 0%,#12b76a 45%,#0a8f5b 100%);
+  --goldg:linear-gradient(135deg,#ffe08a 0%,#f5c451 45%,#d99a1e 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:500 16px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(900px 620px at -5% -10%,rgba(42,211,138,.16),transparent 60%),radial-gradient(800px 700px at 105% 15%,rgba(245,196,81,.10),transparent 60%)}
+a{color:inherit}
+img,video{display:block;max-width:100%}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+
+/* top bar */
+.top{display:flex;align-items:center;gap:12px;padding:22px 0}
+.top img{width:40px;height:40px;border-radius:11px;box-shadow:0 10px 24px -10px rgba(42,211,138,.7)}
+.top .nm{font-size:20px;font-weight:800;letter-spacing:-.01em}
+.top .nm em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.top nav{margin-left:auto;display:flex;align-items:center;gap:22px}
+.top nav a{font-size:14.5px;font-weight:700;color:var(--muted);text-decoration:none}
+.top nav a:hover{color:var(--text)}
+.top nav .get{color:var(--g1);padding:9px 15px;border-radius:12px;border:1px solid var(--line2)}
+@media(max-width:760px){.top nav a:not(.get){display:none}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(26px,4vw,56px);align-items:center;padding:clamp(8px,3vw,36px) 0 0}
+@media(max-width:960px){.hero{grid-template-columns:1fr}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:99px;border:1px solid var(--line2);font-size:13.5px;font-weight:700;color:var(--muted)}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--g1);box-shadow:0 0 10px var(--g1);animation:blink 1.6s infinite}
+.hero h1{margin-top:18px;font-size:clamp(40px,5.4vw,68px);line-height:1.03;font-weight:800;letter-spacing:-.035em}
+.hero h1 em{font-style:normal;background:var(--goldg);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{margin-top:18px;font-size:clamp(17px,1.5vw,19px);color:var(--muted);max-width:44ch}
+.hero .sub b{color:var(--text)}
+.ctas{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:28px}
+.add{display:inline-flex;align-items:center;gap:12px;padding:13px 22px 13px 15px;border-radius:16px;background:var(--grad);color:#03170d;text-decoration:none;font-weight:800;font-size:18px;box-shadow:0 18px 40px -14px rgba(42,211,138,.6);transition:transform .15s,filter .15s}
+.add:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.add img{width:32px;height:32px;flex:none;border-radius:9px;box-shadow:0 0 0 2px rgba(255,255,255,.55)}
+.add small{display:block;font-size:12px;font-weight:700;opacity:.72}
+.ghost{font-weight:800;color:var(--text);text-decoration:none;padding:12px 4px;border-bottom:2px solid transparent}
+.ghost:hover{border-bottom-color:var(--g1)}
+.stats{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:10px 30px;margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
+.stats b{display:block;font-size:26px;font-weight:800;letter-spacing:-.02em}
+.stats span{font-size:13.5px;font-weight:600;color:var(--muted)}
+.stats div:first-child b{color:var(--g1)}
+.stats div:nth-child(3) b{color:var(--gold)}
+@media(max-width:520px){.stats{grid-template-columns:repeat(2,auto)}}
+
+.stage{position:relative;border-radius:26px;padding:10px;background:linear-gradient(180deg,#0d1c15,#07100b);border:1px solid var(--line2);box-shadow:0 40px 90px -40px rgba(42,211,138,.45)}
+.stage video{width:100%;aspect-ratio:16/9;border-radius:18px;background:#000;object-fit:cover}
+.stage .tag{position:absolute;left:24px;top:24px;display:flex;align-items:center;gap:7px;padding:6px 11px;border-radius:99px;background:rgba(5,11,8,.78);backdrop-filter:blur(6px);border:1px solid var(--line2);font-size:12.5px;font-weight:800;color:var(--g1)}
+.stage .tag i{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red);animation:blink 1.4s infinite}
+
+/* sections */
+section{padding:clamp(64px,8vw,104px) 0 0}
+.kick{font-size:13px;font-weight:800;letter-spacing:2.2px;text-transform:uppercase;color:var(--g1)}
+h2{margin-top:10px;font-size:clamp(30px,3.6vw,44px);line-height:1.08;font-weight:800;letter-spacing:-.03em;max-width:22ch}
+h2 em{font-style:normal;background:var(--goldg);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{margin-top:14px;color:var(--muted);font-size:17.5px;max-width:60ch}
+
+/* how it works: 4 real screens */
+.flow{margin-top:36px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+@media(max-width:780px){.flow{grid-template-columns:1fr}}
+.shot{border-radius:22px;background:var(--panel);border:1px solid var(--line);overflow:hidden;transition:transform .2s,border-color .2s}
+.shot:hover{transform:translateY(-3px);border-color:var(--line2)}
+.shot img{width:100%;aspect-ratio:16/10;object-fit:cover;border-bottom:1px solid var(--line)}
+.shot .cap{display:flex;gap:14px;padding:18px 20px 20px}
+.num{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-weight:800;font-size:15px;color:#03170d;background:var(--grad)}
+.shot b{display:block;font-size:17px;font-weight:800;letter-spacing:-.01em}
+.shot p{margin-top:3px;font-size:14.5px;color:var(--muted)}
+
+/* install */
+.install{margin-top:36px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.install{grid-template-columns:1fr}}
+.steps{list-style:none;display:grid;gap:12px;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:16px 18px 16px 64px;border-radius:18px;background:var(--panel);border:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;left:18px;top:16px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:14px;color:var(--g1);background:rgba(42,211,138,.12);border:1px solid rgba(42,211,138,.35)}
+.steps b{display:block;font-size:16px;font-weight:800}
+.steps p{margin-top:2px;font-size:14.5px;color:var(--muted)}
+.steps code{font-family:"JetBrains Mono",monospace;font-size:13px;padding:1px 6px;border-radius:6px;background:rgba(255,255,255,.06);color:var(--text)}
+.steps a{color:var(--g1);font-weight:700}
+.side{position:sticky;top:20px;display:grid;gap:16px}
+.side figure{border-radius:22px;overflow:hidden;border:1px solid var(--line2);background:var(--panel)}
+.side figcaption{padding:12px 16px;font-size:13.5px;color:var(--muted)}
+
+/* toolbar mock: pin the bolt */
+.pin{border-radius:22px;padding:18px;background:var(--panel);border:1px solid var(--line)}
+.pin .bar{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:#121b17;border:1px solid var(--line)}
+.pin .url{flex:1;padding:6px 12px;border-radius:99px;background:#0a110e;font-size:12.5px;color:var(--dim);font-family:"JetBrains Mono",monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pin .ic{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;color:var(--dim)}
+.pin .ic.on{box-shadow:0 0 0 1.5px var(--g1),0 0 0 6px rgba(42,211,138,.14),0 0 20px rgba(42,211,138,.35);animation:glow 2.2s ease-in-out infinite}
+.pin .ic img{width:22px;height:22px;border-radius:6px}
+.pin p{margin-top:12px;font-size:13.5px;color:var(--muted)}
+
+/* reality snippets */
+.real{margin-top:36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:960px){.real{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.real{grid-template-columns:1fr}}
+.case{position:relative;border-radius:22px;padding:22px;background:linear-gradient(180deg,rgba(255,255,255,.025),transparent),var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.case .t{font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:700;color:var(--gold);letter-spacing:.3px}
+.case h3{font-size:18.5px;font-weight:800;letter-spacing:-.015em;line-height:1.25}
+.case p{font-size:14.5px;color:var(--muted)}
+.case .out{margin-top:auto;display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:12px;font-size:13px;font-weight:700;background:rgba(42,211,138,.08);border:1px solid rgba(42,211,138,.28);color:#bff3d9}
+.case .out.stop{background:rgba(242,85,90,.08);border-color:rgba(242,85,90,.32);color:#ffc9cb}
+.case .out i{width:8px;height:8px;border-radius:50%;flex:none;background:var(--g1)}
+.case .out.stop i{background:var(--red)}
+
+/* safety + price */
+.two{margin-top:36px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:22px;align-items:stretch}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+.safe{border-radius:24px;padding:26px;background:var(--panel);border:1px solid var(--line);display:grid;gap:16px}
+.safe div{display:flex;gap:14px}
+.safe svg{flex:none;width:26px;height:26px;color:var(--g1);margin-top:2px}
+.safe b{display:block;font-size:16px;font-weight:800}
+.safe p{font-size:14.5px;color:var(--muted)}
+.price{position:relative;overflow:hidden;border-radius:24px;padding:28px;color:#fff;background:linear-gradient(140deg,#12b76a 0%,#0a8f5b 55%,#05603d 100%);box-shadow:0 30px 60px -30px rgba(42,211,138,.7);display:flex;flex-direction:column;gap:14px}
+.price::after{content:"";position:absolute;inset:-40% -10% auto auto;width:60%;height:180%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.16),transparent);transform:rotate(18deg);animation:sheen 5.5s ease infinite;pointer-events:none}
+.price .amt{font-size:64px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.price .amt small{font-size:26px;vertical-align:top;margin-right:2px;opacity:.85}
+.price .pl b{display:block;font-size:19px}
+.price .pl span{opacity:.86;font-size:14.5px}
+.price ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.price li{padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.16);font-size:13.5px;font-weight:700}
+.price p{font-size:14px;opacity:.9;margin-top:auto}
+
+/* faq */
+.faq{margin-top:30px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:780px){.faq{grid-template-columns:1fr}}
+.faq details{border-radius:16px;background:var(--panel);border:1px solid var(--line);padding:0 18px}
+.faq summary{cursor:pointer;list-style:none;padding:16px 0;font-weight:800;font-size:15.5px;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--g1);font-size:20px;line-height:1;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 16px;font-size:14.5px;color:var(--muted)}
+
+/* final cta + footer */
+.end{margin:clamp(64px,8vw,104px) 0 0;border-radius:28px;padding:clamp(28px,5vw,52px);text-align:center;background:radial-gradient(60% 90% at 50% 0%,rgba(245,196,81,.12),transparent 70%),var(--panel);border:1px solid var(--line2)}
+.end h2{margin:0 auto;max-width:20ch}
+.end .ctas{justify-content:center}
+footer{padding:40px 0 48px;text-align:center;font-size:13.5px;color:var(--dim)}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin-bottom:12px}
+footer nav a{color:var(--muted);text-decoration:none;font-weight:600}
+footer nav a:hover{color:var(--text)}
+
+@keyframes blink{50%{opacity:.35}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 1.5px var(--g1),0 0 0 6px rgba(42,211,138,.14),0 0 20px rgba(42,211,138,.3)}50%{box-shadow:0 0 0 1.5px var(--g1),0 0 0 9px rgba(42,211,138,.06),0 0 30px rgba(42,211,138,.5)}}
+@keyframes sheen{0%,55%{translate:-260% 0}100%{translate:160% 0}}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <img src="assets/icon.svg" alt="">
+  <span class="nm">BlinkDeal <em>Autopilot</em></span>
+  <nav>
+    <a href="#how">How it works</a>
+    <a href="#install">Install</a>
+    <a href="#faq">FAQ</a>
+    <a class="get" href="https://chromewebstore.google.com/detail/blinkdeal-autopilot/lafkjanangcpcnmmgemclfoebmadijll" target="_blank" rel="noopener">Add to Chrome</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div>
+    <span class="eyebrow"><i></i>Chrome extension for the BlinkDeal board</span>
+    <h1>The deal lasts minutes.<br>Checkout takes <em>one tap</em>.</h1>
+    <p class="sub">Press <b>Auto</b> beside a live gold coin. Autopilot adds it to your Myntra bag, applies the BlinkDeal code, <b>checks every rupee</b> and fills your card. You type the OTP.</p>
+    <div class="ctas">
+      <a class="add" href="https://chromewebstore.google.com/detail/blinkdeal-autopilot/lafkjanangcpcnmmgemclfoebmadijll" target="_blank" rel="noopener">
+        <img src="assets/icon.svg" alt="" width="32" height="32">
+        <span>Add to Chrome<small>Free to install</small></span>
+      </a>
+      <a class="ghost" href="#install">How to install &rarr;</a>
+    </div>
+    <div class="stats">
+      <div><b>1 tap</b><span>bag to payment</span></div>
+      <div><b>3 checks</b><span>before you pay</span></div>
+      <div><b>₹199</b><span>once, for life</span></div>
+      <div><b>OTP</b><span>always yours</span></div>
+    </div>
+  </div>
+  <div class="stage">
+    <video src="assets/glimpse.mp4" poster="assets/glimpse-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="A 20-second glimpse of Autopilot checking out a gold coin"></video>
+    <span class="tag"><i></i>20-second glimpse</span>
+  </div>
+</div>
+
+<section id="how">
+  <div class="rv">
+    <span class="kick">How it works</span>
+    <h2>From the board to the OTP, <em>without the scramble</em></h2>
+    <p class="lede">A BlinkDeal coin sells out while you're still typing a card number. Autopilot does the clicks in the order Myntra wants them, and stops the moment a number looks wrong.</p>
+  </div>
+  <div class="flow">
+    <article class="shot rv"><img src="assets/step-1-save-card.jpg" alt="Autopilot card page with a saved card" loading="lazy" width="1280" height="800">
+      <div class="cap"><span class="num">1</span><div><b>Save your card once</b><p>Paste it in any format. It's locked with a passcode you choose and never leaves your computer.</p></div></div></article>
+    <article class="shot rv"><img src="assets/step-2-tap-auto.jpg" alt="Green Auto button beside a coin on the BlinkDeal board" loading="lazy" width="1280" height="800">
+      <div class="cap"><span class="num">2</span><div><b>Tap Auto on the board</b><p>The green button sits beside every coin. Autopilot opens it on Myntra and puts only that coin in the bag.</p></div></div></article>
+    <article class="shot rv"><img src="assets/step-3-price-check.jpg" alt="Price check passing after the BlinkDeal code" loading="lazy" width="1280" height="800">
+      <div class="cap"><span class="num">3</span><div><b>Code applied, price checked</b><p>After the BlinkDeal code, the coin must cost what the board said, and the fee must sit inside your limit.</p></div></div></article>
+    <article class="shot rv"><img src="assets/step-4-total-matches.jpg" alt="Payment page total matching the bag total" loading="lazy" width="1280" height="800">
+      <div class="cap"><span class="num">4</span><div><b>Total matches, card filled</b><p>The payment total must equal the bag total to the rupee. Then your card goes in and you type the bank OTP.</p></div></div></article>
+  </div>
+</section>
+
+<section id="install">
+  <div class="rv">
+    <span class="kick">Install</span>
+    <h2>Ready in <em>two minutes</em></h2>
+    <p class="lede">Do this once on the Chrome where you're logged in to Myntra. After that, every deal is one tap.</p>
+  </div>
+  <div class="install">
+    <ol class="steps rv">
+      <li><b>Add it to Chrome</b><p>Open the <a href="https://chromewebstore.google.com/detail/blinkdeal-autopilot/lafkjanangcpcnmmgemclfoebmadijll" target="_blank" rel="noopener">Chrome Web Store page</a> and press <code>Add to Chrome</code>, then <code>Add extension</code>.</p></li>
+      <li><b>Pin the green bolt</b><p>Click the puzzle piece in Chrome's toolbar and pin <b>BlinkDeal Autopilot</b>. Clicking the bolt opens your card page.</p></li>
+      <li><b>Set a passcode and save your card</b><p>Pick a passcode, then paste your card details in any format, or use <code>+ Add card</code>. Tick the card to use.</p></li>
+      <li><b>Get Autopilot Pro</b><p>Press <code>Get Pro</code>, pay ₹199 once on Razorpay (UPI, card or net banking). The key drops into Autopilot by itself.</p></li>
+      <li><b>Log in to Myntra</b><p>Keep Myntra logged in, with your delivery address saved, in the same Chrome.</p></li>
+      <li><b>Open the board and wait for a deal</b><p>On <a href="https://blinkdeal.yourcardjourney.store/" target="_blank" rel="noopener">blinkdeal.yourcardjourney.store</a> a green strip shows your card. When a coin goes live, press <code>Auto</code>.</p></li>
+    </ol>
+    <div class="side rv">
+      <div class="pin">
+        <div class="bar">
+          <span class="url">blinkdeal.yourcardjourney.store</span>
+          <span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12h-3V9a2 2 0 0 0-2-2h-3V4a2 2 0 1 0-4 0v3H5a2 2 0 0 0-2 2v3h1.5a2 2 0 1 1 0 4H3v3a2 2 0 0 0 2 2h3v-1.5a2 2 0 1 1 4 0V21h3a2 2 0 0 0 2-2v-3h3a2 2 0 1 0 0-4z"/></svg></span>
+          <span class="ic on"><img src="assets/icon.svg" alt=""></span>
+        </div>
+        <p>Pinned, the green bolt sits next to the address bar. One click reopens your cards, settings and live runs.</p>
+      </div>
+      <figure><img src="assets/handshake.jpg" alt="BlinkDeal and Autopilot" loading="lazy" width="1600" height="900"><figcaption>Autopilot only works with the BlinkDeal board: it reads the coin, price and code the board shows.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="real">
+  <div class="rv">
+    <span class="kick">In real life</span>
+    <h2>What it looks like <em>on a deal day</em></h2>
+    <p class="lede">A few moments Autopilot is built for, and what it does in each.</p>
+  </div>
+  <div class="real">
+    <article class="case rv"><span class="t">7:42 PM · alert lands</span><h3>You're mid-meeting when the coin goes live</h3><p>One tap on Auto from the board. By the time you look back, the bank OTP screen is waiting for you.</p><span class="out"><i></i>Bag, code, address, card: done for you</span></article>
+    <article class="case rv"><span class="t">Two coins live</span><h3>1 g and 2 g both drop together</h3><p>Press Auto on both. Myntra has one bag, so they queue and check out one after the other, without mixing up.</p><span class="out"><i></i>Second order starts when the first reaches payment</span></article>
+    <article class="case rv"><span class="t">Code didn't stick</span><h3>The price after the code is higher than the board</h3><p>The coupon ran out a second earlier. Autopilot sees the gap and stops before any card is filled.</p><span class="out stop"><i></i>Stopped, with the numbers shown. Nothing paid</span></article>
+    <article class="case rv"><span class="t">Fee jumped</span><h3>Myntra adds a bigger platform fee today</h3><p>You set how much fee is fine. Over the limit, Autopilot stops and tells you the fee it found.</p><span class="out stop"><i></i>Fee over your limit: stopped</span></article>
+    <article class="case rv"><span class="t">Old items in the bag</span><h3>Your bag already holds a shirt and shoes</h3><p>Only the coin is ticked for this order. Everything else stays in your bag for later, untouched.</p><span class="out"><i></i>Only the coin is ordered</span></article>
+    <article class="case rv"><span class="t">You'd rather press pay</span><h3>You want the final click to be yours</h3><p>Turn on "Stop before paying". Autopilot does every check and fills the card, then waits for you.</p><span class="out"><i></i>You press Proceed, then type the OTP</span></article>
+  </div>
+</section>
+
+<section id="safe">
+  <div class="rv">
+    <span class="kick">Your card, your OTP</span>
+    <h2>Fast, but <em>never blind</em></h2>
+  </div>
+  <div class="two">
+    <div class="safe rv">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><div><b>Encrypted on your computer</b><p>Cards are locked with your passcode (AES-GCM) in this browser only. They are never sent to us or any server.</p></div></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg><div><b>Three checks before payment</b><p>Coin price matches the board, the fee is within your limit, and the payment total equals the bag total.</p></div></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 18h4"/></svg><div><b>The OTP is always yours</b><p>No payment can finish without the code your bank sends you. Autopilot never goes past that page.</p></div></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>History of every run</b><p>Your last 25 orders are kept with each step and timing, so you always see what happened.</p></div></div>
+    </div>
+    <div class="price rv">
+      <div class="amt"><small>₹</small>199</div>
+      <div class="pl"><b>Autopilot Pro · Lifetime</b><span>Pay once. No subscription, no renewals.</span></div>
+      <ul><li>Instant key</li><li>Up to 3 Chrome profiles</li><li>All future updates</li><li>7-day full refund</li></ul>
+      <p>Free to install. The Auto button needs Pro. Paid securely on Razorpay.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="rv">
+    <span class="kick">Questions</span>
+    <h2>Good to <em>know</em></h2>
+  </div>
+  <div class="faq rv">
+    <details><summary>Does it pay without me?</summary><p>No. Autopilot fills the payment form, but your bank's OTP always has to be typed by you. Without it nothing is charged.</p></details>
+    <details><summary>Which cards work?</summary><p>Indian debit and credit cards that Myntra accepts. Paste them in any format; you can save several and pick one on the board.</p></details>
+    <details><summary>What if Myntra changes its page?</summary><p>Autopilot stops at that step and says what it was waiting for. Nothing is paid. Updates arrive through the Chrome Web Store.</p></details>
+    <details><summary>Can I use it on two computers?</summary><p>Yes. One Pro key works in up to three Chrome profiles.</p></details>
+    <details><summary>I lost my key.</summary><p>Recover it with the payment ID from your Razorpay receipt, or <a href="../contact/">write to us</a>.</p></details>
+    <details><summary>Not working for me?</summary><p>Full refund within 7 days. See the <a href="../refunds/">refund policy</a>.</p></details>
+  </div>
+</section>
+
+<div class="end rv">
+  <h2>Next BlinkDeal, <em>be first in line</em></h2>
+  <div class="ctas">
+    <a class="add" href="https://chromewebstore.google.com/detail/blinkdeal-autopilot/lafkjanangcpcnmmgemclfoebmadijll" target="_blank" rel="noopener">
+      <img src="assets/icon.svg" alt="" width="32" height="32">
+      <span>Add to Chrome<small>Free to install</small></span>
+    </a>
+    <a class="ghost" href="https://blinkdeal.yourcardjourney.store/" target="_blank" rel="noopener">Open the BlinkDeal board &rarr;</a>
+  </div>
+</div>
+
+<footer>
+  <nav>
+    <a href="../privacy/blinkdeal-autopilot/">Privacy policy</a>
+    <a href="../terms/">Terms</a>
+    <a href="../refunds/">Refunds</a>
+    <a href="../contact/">Contact</a>
+  </nav>
+  BlinkDeal Autopilot is an independent tool by YourCardJourney.<br>It is not affiliated with or endorsed by Myntra or PhonePe.
+</footer>
+
+</div>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
