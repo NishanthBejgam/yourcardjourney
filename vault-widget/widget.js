@@ -1,8 +1,8 @@
-// Card Vault + Gift Card Vault downloads. Counts are constants: change them here when a new milestone is reached.
+// Card Vault + Gift Card Wallet downloads. Counts are constants: change them here when a new milestone is reached.
 const APPS = [
-  { name: "Card Vault", line: "Cards, safely locked away.", url: "https://cardvault.yourcardjourney.store/", count: 500, gift: false,
+  { name: "Card Vault", line: "Cards, safely locked away.", url: "https://cardvault.yourcardjourney.store/", count: 600, gift: false,
     ground: { linear: ["#5D5FEF", "#7C3AED", "#9333EA"], from: "topLeading", to: "bottomTrailing" }, deep: "#4B3FC8" },
-  { name: "Gift Card Vault", line: "All vouchers, secured.", url: "https://giftcardvault.yourcardjourney.store/", count: 500, gift: true,
+  { name: "Gift Card Wallet", line: "All vouchers, secured.", url: "https://giftcardvault.yourcardjourney.store/", count: 600, gift: true,
     ground: { linear: ["#2160D0", "#3A2FC9"], from: "topLeading", to: "bottomTrailing" }, deep: "#3A2FC9" },
 ];
 const INK = "#FFFFFF", SOFT = "#FFFFFFE6", ORANGE = "#FF7A2F", NIGHT = "#1E1B4B";
@@ -47,7 +47,7 @@ const half = (ctx, app, o) => ZStack({ align: "topLeading", ...FULL },
 // Both together, on the night ground.
 const both = (ctx, o) => VStack({ align: "leading", spacing: 2, ...FULL, frameAlign: "leading", padding: o.pad, background: NIGHT },
   Spacer({ minLength: 0 }),
-  soft("Both vaults together", 15),
+  soft("Both apps together", 15),
   HStack({ spacing: 8 }, t(num(ctx, total()), o.hero, "bold", { accentable: true }), dl(o.hero >= 34 ? 28 : 17)),
   soft("downloads", 15),
   Spacer({ minLength: 0 }));
@@ -81,11 +81,11 @@ widget = {
   },
   extraWide: ctx => widget.render(ctx),
   lockScreen: {
-    circular: ctx => VStack({ spacing: 0 }, Icon("download-simple", { font: 14, weight: "bold", label: "downloads" }), Text("1K+", { font: 15, weight: "bold", lineLimit: 1, minScale: 0.6 })),
+    circular: ctx => VStack({ spacing: 0 }, Icon("download-simple", { font: 14, weight: "bold", label: "downloads" }), Text("1.2K+", { font: 15, weight: "bold", lineLimit: 1, minScale: 0.6 })),
     rectangular: ctx => VStack({ align: "leading", spacing: 0, maxWidth: "infinity", frameAlign: "leading" },
-      Text("Vault downloads", { font: 15, weight: "semibold", lineLimit: 1 }),
+      Text("App downloads", { font: 15, weight: "semibold", lineLimit: 1 }),
       Text(APPS[0].name + " " + num(ctx, APPS[0].count), { font: 15, lineLimit: 1, minScale: 0.6 }),
       Text(APPS[1].name + " " + num(ctx, APPS[1].count), { font: 15, lineLimit: 1, minScale: 0.6 })),
-    inline: ctx => Text("Vaults: " + num(ctx, total()) + " downloads"),
+    inline: ctx => Text("Apps: " + num(ctx, total()) + " downloads"),
   },
 };
