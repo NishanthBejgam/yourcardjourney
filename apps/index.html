@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Get the apps — YourCardJourney</title>
+  <title>Card Vault, Gift Card Vault, ministatement — YourCardJourney</title>
   <meta name="description" content="Install Card Vault, Gift Card Vault and ministatement on Android and iPhone." />
   <link rel="canonical" href="https://yourcardjourney.store/apps/" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
-  <!-- The collage doubles as the picture shown when this link is posted. -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://yourcardjourney.store/apps/" />
   <meta property="og:title" content="Card Vault, Gift Card Vault and ministatement" />
   <meta property="og:description" content="Install links for Android and iPhone." />
-  <meta property="og:image" content="https://yourcardjourney.store/apps/three-apps.jpg" />
+  <!-- Same drawing as the collage below. X keeps a picture by its name: use a new file name if it changes. -->
+  <meta property="og:image" content="https://yourcardjourney.store/apps/apps-collage.jpg" />
   <meta property="og:image:width" content="960" />
   <meta property="og:image:height" content="504" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -20,77 +20,161 @@
   <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
   <link rel="stylesheet" href="../styles.css?v=202612011200" />
   <style>
-    .ga { max-width: 560px; min-height: 100vh; min-height: 100svh; margin: 0 auto; padding: 36px 20px; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
-    .ga h1 { font-size: clamp(28px, 7vw, 36px); letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 6px; }
-    .ga-app { background: rgba(255, 255, 255, 0.86); border: 1px solid var(--line); border-radius: 24px; padding: 18px; box-shadow: 0 10px 30px -18px rgba(27, 36, 80, 0.35); }
-    .ga-top { display: flex; align-items: center; gap: 14px; }
-    .ga-top img { width: 64px; height: 64px; border-radius: 15px; flex: none; }
-    .ga-top h2 { font-size: 19px; letter-spacing: -0.02em; line-height: 1.2; }
-    .ga-top p { margin-top: 3px; font-size: 14.5px; line-height: 1.4; color: #5f5f66; }
-    .ga-get { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
-    .ga-get > * { min-height: 48px; border-radius: 14px; display: grid; place-items: center; text-align: center; font-size: 15px; font-weight: 600; line-height: 1.2; }
-    .ga-get a { background: var(--ink); color: #fff; transition: transform 0.25s var(--ease), background 0.25s var(--ease); }
-    .ga-get a:hover { background: #2b2b30; transform: translateY(-1px); }
-    .ga-get a:active { transform: scale(0.98); }
-    .ga-get a:focus-visible { outline: 3px solid #7c9cff; outline-offset: 2px; }
-    .ga-get span { border: 1px dashed #c4c4ca; color: #5f5f66; font-weight: 500; }
-    .ga-get small { display: block; font-size: 12px; font-weight: 500; }
-    .ga-foot { text-align: center; font-size: 13.5px; color: #5f5f66; margin-top: 8px; }
-    .ga-foot a { color: var(--ink); font-weight: 600; }
-    @media (prefers-reduced-motion: reduce) { .ga-get a { transition: none; } }
+    .ap { max-width: 1280px; margin: 0 auto; padding: 16px 16px 40px; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+    .cs, .cw { display: block; width: 100%; height: auto; border-radius: 22px; }
+    .cw { display: none; }
+    .cs text, .cw text { font: 700 40px var(--font); letter-spacing: -0.03em; fill: #fff; text-anchor: middle; }
+    .cs a, .cw a { outline: none; }
+    .lift { transition: transform 0.5s var(--ease); }
+    a:hover > .lift, a:focus-visible > .lift { transform: translateY(-8px); }
+    a:focus-visible > text { text-decoration: underline; }
+
+    .apps { display: grid; gap: 46px; margin-top: 46px; }
+    .app { display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); gap: 16px; align-items: center; padding: 16px; border-radius: 28px; max-width: 460px; width: 100%; margin: 0 auto; }
+    .cv { background: linear-gradient(160deg, #f5f1ff, #e6deff); --c: #6d28d9; }
+    .gv { background: linear-gradient(160deg, #eff6ff, #d9e5ff); --c: #2b48c8; }
+    .ms { background: linear-gradient(160deg, #eef5f5, #d5e4e7); --c: #1d4c5f; }
+
+    .view { display: block; aspect-ratio: 324 / 676; border-radius: 24px; padding: 5px; background: #0d0d12; box-shadow: 0 18px 34px -18px rgba(20, 20, 50, 0.6); transition: transform 0.4s var(--ease); }
+    .view video { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 19px; background: #0d0d12; }
+    .view:hover { transform: translateY(-4px); }
+
+    .info { display: flex; flex-direction: column; min-width: 0; }
+    .art { display: block; width: min(124px, 80%); height: auto; margin: -44px auto 6px; overflow: visible; }
+    .info h2 { font-size: 20px; line-height: 1.15; letter-spacing: -0.03em; text-align: center; }
+    .info p { margin: 5px 0 12px; font-size: 13.5px; line-height: 1.35; color: #4b4b55; text-align: center; text-wrap: balance; }
+    .get { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; margin-top: 8px; padding: 0 8px; border-radius: 14px; background: #fff; color: #0a0a0b; font-size: 14px; font-weight: 650; white-space: nowrap; box-shadow: 0 6px 16px -10px rgba(20, 20, 50, 0.45); transition: transform 0.25s var(--ease); }
+    .get svg { width: 18px; height: 18px; flex: none; }
+    a.get:hover { transform: translateY(-2px); }
+    .soon { background: rgba(255, 255, 255, 0.5); box-shadow: none; color: #55616a; gap: 6px; }
+    .soon i { font-style: normal; font-size: 11px; padding: 2px 7px; border-radius: 99px; background: #fff; }
+    .more { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; margin-bottom: -10px; font-size: 14px; font-weight: 650; color: var(--c); }
+    .more svg { width: 16px; height: 16px; transition: transform 0.25s var(--ease); }
+    .more:hover svg { transform: translateX(3px); }
+    .view:focus-visible, .get:focus-visible, .more:focus-visible { outline: 3px solid var(--c); outline-offset: 2px; }
+
+    .by { margin-top: 34px; text-align: center; font-size: 13.5px; color: #5f5f66; }
+    .by a { color: var(--ink); font-weight: 600; }
+
+    @media (min-width: 620px) { .cs text { font-size: 32px; } }
+    @media (min-width: 1000px) {
+      .ap { padding: 24px 28px 36px; }
+      .cs { display: none; }
+      .cw { display: block; border-radius: 28px; }
+      .cw text { font-size: 34px; }
+      .apps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 52px; }
+      .app { max-width: none; }
+    }
+    @media (min-width: 1200px) { .app { padding: 20px; gap: 20px; } .art { width: 136px; } .info h2 { font-size: 22px; } .info p { font-size: 14.5px; } .get { font-size: 15px; } }
+    @media (prefers-reduced-motion: reduce) { .lift, .view, .get, .more svg { transition: none; } }
   </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="cv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366f1"/><stop offset=".55" stop-color="#7c3aed"/><stop offset="1" stop-color="#9333ea"/></linearGradient>
+  <linearGradient id="gv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f97ff"/><stop offset="1" stop-color="#3a2fc9"/></linearGradient>
+  <linearGradient id="ms" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a5c70"/><stop offset="1" stop-color="#0b1a20"/></linearGradient>
+  <linearGradient id="dot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ef4a35"/><stop offset="1" stop-color="#a8170f"/></linearGradient>
+  <linearGradient id="c1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#ff6a2b"/></linearGradient>
+  <linearGradient id="c2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4be3c8"/><stop offset="1" stop-color="#0e9f9a"/></linearGradient>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#0b0b2a" flood-opacity=".3"/></filter>
+  <filter id="shs" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0b0b2a" flood-opacity=".34"/></filter>
+  <!-- the drawings, each centred on 0,0 and used by the collage and by its own card -->
+  <g id="a-cv">
+    <g filter="url(#sh)" transform="rotate(21) translate(4 -44)"><rect x="-108" y="-72" width="216" height="144" rx="20" fill="url(#c2)"/><rect x="-88" y="-52" width="34" height="25" rx="6" fill="#fff" opacity=".85"/></g>
+    <g filter="url(#sh)" transform="rotate(7) translate(0 -26)"><rect x="-110" y="-74" width="220" height="148" rx="20" fill="url(#c1)"/><rect x="-90" y="-56" width="34" height="25" rx="6" fill="#fff" opacity=".85"/></g>
+    <g filter="url(#shs)" transform="rotate(-8) scale(5) translate(-36 -33)"><rect x="13" y="21" width="46" height="31" rx="5" fill="#fff"/><rect x="13" y="27" width="46" height="4.6" fill="#ff7a2f"/><circle cx="36" cy="40" r="4.6" fill="#4b3fc8"/><path d="M33.59 42.53h4.83l1.61 6.21h-8.05z" fill="#4b3fc8"/><rect x="18" y="43.5" width="9" height="2.8" rx="1.4" fill="#4b3fc8" opacity=".55"/><rect x="45" y="43.5" width="9" height="2.8" rx="1.4" fill="#4b3fc8" opacity=".55"/></g>
+  </g>
+  <g id="a-gv"><g filter="url(#shs)" transform="rotate(8) scale(5) translate(-36 -36.5)"><rect x="13" y="21" width="46" height="31" rx="5" fill="#fff"/><rect x="13" y="27" width="46" height="4.6" fill="#ff7a2f"/><rect x="21.5" y="21" width="4.6" height="31" fill="#ff7a2f"/><ellipse cx="19.2" cy="17.4" rx="5.2" ry="3.3" transform="rotate(-28 19.2 17.4)" fill="none" stroke="#ff7a2f" stroke-width="2.7"/><ellipse cx="28.4" cy="17.4" rx="5.2" ry="3.3" transform="rotate(28 28.4 17.4)" fill="none" stroke="#ff7a2f" stroke-width="2.7"/><circle cx="23.8" cy="21" r="3" fill="#ff7a2f"/><circle cx="39.5" cy="40" r="4.6" fill="#3a2fc9"/><path d="M37.09 42.53h4.83l1.61 6.21h-8.05z" fill="#3a2fc9"/><rect x="46" y="43.5" width="8" height="2.8" rx="1.4" fill="#3a2fc9" opacity=".55"/></g></g>
+  <g id="a-ms"><g filter="url(#shs)" transform="rotate(-9) scale(3.2) translate(-60.5 -47)"><polygon points="46,60 64,14 60,58" fill="#a99a78"/><polygon points="14,62 36,58 28,74" fill="#cbbd9c"/><polygon points="28,74 36,58 74,56 66,76 44,80" fill="#f3ead7"/><polygon points="64,60 80,28 90,34 102,40 88,41 76,64" fill="#f3ead7"/><polygon points="64,60 80,28 78,48" fill="#d9cdb2"/><polygon points="40,62 54,20 56,61" fill="#fbf7ee"/><polygon points="54,20 72,60 56,61" fill="#d9cdb2"/><g fill="#13262e" opacity=".55"><rect x="48" y="43" width="6" height="2.2" rx="1.1"/><rect x="46" y="49" width="8" height="2.2" rx="1.1"/><rect x="44" y="55" width="6" height="2.2" rx="1.1"/></g><circle cx="86" cy="36" r="1.9" fill="#13262e"/><circle cx="100" cy="72" r="7" fill="url(#dot)"/></g></g>
+  <g id="confetti" transform="translate(-484 -226)">
+    <g fill="#ffd34d"><rect x="388" y="84" width="20" height="9" rx="2" transform="rotate(-32 398 88)"/><circle cx="604" cy="118" r="7"/><rect x="548" y="52" width="20" height="9" rx="2" transform="rotate(38 558 56)"/><circle cx="352" cy="330" r="6"/></g>
+    <g fill="#ff7a2f"><circle cx="440" cy="62" r="7"/><rect x="622" y="66" width="20" height="9" rx="2" transform="rotate(-50 632 70)"/><rect x="574" y="336" width="20" height="9" rx="2" transform="rotate(24 584 340)"/></g>
+    <g fill="#ff8fc7"><rect x="488" y="66" width="20" height="9" rx="2" transform="rotate(14 498 70)"/><circle cx="350" cy="158" r="6"/><circle cx="606" cy="296" r="5"/></g>
+    <g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".92"><path d="M522 104q9-12 18 0t18 0"/><path d="M404 352q9-12 18 0t18 0"/></g>
+  </g>
+  <g id="dial" fill="none" stroke="#fff" opacity=".13"><circle r="150" stroke-width="3"/><circle r="186" stroke-width="16" stroke-dasharray="3 16.48"/><circle r="232" stroke-width="3"/></g>
+  <path id="rays" stroke="#fff" stroke-width="20" opacity=".08" d="M0 0L-350-500M0 0L-110-500M0 0L110-500M0 0L350-500M0 0L500-210M0 0L-500-210M0 0L-500 150M0 0L500 150M0 0L280 530M0 0L-280 530M0 0V530"/>
+  <g id="clouds" fill="#fff" opacity=".07"><path d="M-152 158c8-34 52-40 66-14 20-26 62-12 60 18h22c16 0 10 22-6 22h-156c-12 0-8-26 14-26z"/><path d="M50-122c6-26 40-30 51-11 15-20 48-9 46 14h40v17H42c-9 0-6-20 8-20z"/></g>
+  <path id="trail" d="M-290 150Q-230 178-170 170C-92 186-50 138-76 112S-128 138-80 138 8 116 34 86" fill="none" stroke="#f3ead7" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 12" opacity=".8"/>
+  <g id="slips">
+    <g transform="translate(-70 -122) rotate(-14)"><rect x="-25" y="-31" width="50" height="62" rx="5" fill="#fbf7ee"/><rect x="-16" y="-21" width="32" height="8" rx="2" fill="#c9301f"/><path d="M-16-4H16M-16 6H16M-16 16H4" stroke="#13262e" stroke-width="3.5" stroke-linecap="round" opacity=".45"/></g>
+    <g transform="translate(92 124) rotate(13)"><rect x="-22" y="-27" width="44" height="54" rx="5" fill="#fbf7ee"/><rect x="-14" y="-18" width="28" height="7" rx="2" fill="#21495a"/><path d="M-14-3H14M-14 6H14M-14 15H3" stroke="#13262e" stroke-width="3" stroke-linecap="round" opacity=".45"/></g>
+  </g>
+</defs></svg>
 
-<main class="ga">
-  <h1>Get the apps</h1>
+<main class="ap">
+  <h1 class="sr">YourCardJourney apps</h1>
 
-  <section class="ga-app">
-    <div class="ga-top">
-      <img src="cardvault.jpg" width="64" height="64" alt="" />
-      <div>
+  <!-- the collage: phones get the original shape, laptops a wider cut of the same drawing -->
+<svg class="cs" viewBox="0 0 960 504" role="group" aria-label="Our three apps">
+<defs><clipPath id="cs0"><path d="M0 0H355L275 504H0z"/></clipPath><clipPath id="cs1"><path d="M365 0H675L595 504H285z"/></clipPath><clipPath id="cs2"><path d="M685 0H960V504H605z"/></clipPath></defs>
+<a href="https://cardvault.yourcardjourney.store/" aria-label="Card Vault: open its page"><g clip-path="url(#cs0)"><path d="M0 0H355L275 504H0z" fill="url(#cv)"/><use href="#dial" x="163" y="224"/></g><g class="lift"><use href="#a-cv" x="163" y="224"/></g><text x="145" y="446">Card Vault</text></a>
+<a href="https://giftcardvault.yourcardjourney.store/" aria-label="Gift Card Vault: open its page"><g clip-path="url(#cs1)"><path d="M365 0H675L595 504H285z" fill="url(#gv)"/><use href="#rays" x="484" y="226"/></g><use href="#confetti" x="484" y="226"/><g class="lift"><use href="#a-gv" x="484" y="226"/></g><text x="450" y="446">Gift Card Vault</text></a>
+<a href="https://ministatement.yourcardjourney.store/" aria-label="ministatement: open its page"><g clip-path="url(#cs2)"><path d="M685 0H960V504H605z" fill="url(#ms)"/><use href="#clouds" x="792" y="214"/><use href="#trail" x="792" y="214"/></g><use href="#slips" x="792" y="214"/><g class="lift"><use href="#a-ms" x="792" y="214"/></g><text x="784" y="446">ministatement</text></a>
+</svg>
+<svg class="cw" viewBox="0 0 1440 400" role="group" aria-label="Our three apps">
+<defs><clipPath id="cw0"><path d="M0 0H507L443 400H0z"/></clipPath><clipPath id="cw1"><path d="M517 0H987L923 400H453z"/></clipPath><clipPath id="cw2"><path d="M997 0H1440V400H933z"/></clipPath></defs>
+<a href="https://cardvault.yourcardjourney.store/" aria-label="Card Vault: open its page"><g clip-path="url(#cw0)"><path d="M0 0H507L443 400H0z" fill="url(#cv)"/><use href="#dial" x="240" y="182"/></g><g class="lift"><use href="#a-cv" x="240" y="182"/></g><text x="225" y="360">Card Vault</text></a>
+<a href="https://giftcardvault.yourcardjourney.store/" aria-label="Gift Card Vault: open its page"><g clip-path="url(#cw1)"><path d="M517 0H987L923 400H453z" fill="url(#gv)"/><use href="#rays" x="718" y="178"/></g><use href="#confetti" x="718" y="178"/><g class="lift"><use href="#a-gv" x="718" y="178"/></g><text x="694" y="360">Gift Card Vault</text></a>
+<a href="https://ministatement.yourcardjourney.store/" aria-label="ministatement: open its page"><g clip-path="url(#cw2)"><path d="M997 0H1440V400H933z" fill="url(#ms)"/><use href="#clouds" x="1208" y="170"/><use href="#trail" x="1208" y="170"/></g><use href="#slips" x="1208" y="170"/><g class="lift"><use href="#a-ms" x="1208" y="170"/></g><text x="1190" y="360">ministatement</text></a>
+</svg>
+
+  <!-- one card per app: the phone (from its glance page's demo) on the left, install on the right -->
+  <div class="apps">
+    <section class="app cv">
+      <a class="view" href="https://cardvault.yourcardjourney.store/" aria-label="See Card Vault in action">
+        <video src="cardvault.mp4" poster="cardvault.jpg" width="324" height="676" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+      </a>
+      <div class="info">
+        <svg class="art" viewBox="-137 -150 274 265" aria-hidden="true"><use href="#a-cv"/></svg>
         <h2>Card Vault</h2>
-        <p>Your credit and debit cards, saved offline and encrypted.</p>
+        <p>Every card in the family. One private vault.</p>
+        <a class="get" href="https://play.google.com/store/apps/details?id=com.yourcardjourney.cardvault" aria-label="Card Vault on Google Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34a853" d="M3.6 2.2 13.8 12 3.6 21.8c-.4-.2-.6-.6-.6-1.1V3.3c0-.5.2-.9.6-1.1Z"/><path fill="#fbbc04" d="m17.5 8.3 3.2 1.8c.9.5.9 1.8 0 2.3l-3.2 1.8-3.7-2.2Z"/><path fill="#4285f4" d="M13.8 12 3.6 2.2 17.5 8.3Z"/><path fill="#ea4335" d="M13.8 12 17.5 15.7 3.6 21.8Z"/></svg>Google Play</a>
+        <a class="get" href="https://apps.apple.com/in/app/card-vault-offline-wallet/id6819590183" aria-label="Card Vault on the App Store"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8 2.2-1.3 3.1-2.5c1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1ZM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.2.1 2.4-.6 3.1-1.5Z"/></svg>App Store</a>
+        <a class="more" href="https://cardvault.yourcardjourney.store/" aria-label="See more of Card Vault">See more<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
-    </div>
-    <div class="ga-get">
-      <a href="https://play.google.com/store/apps/details?id=com.yourcardjourney.cardvault" aria-label="Card Vault on Google Play">Google Play</a>
-      <a href="https://apps.apple.com/in/app/card-vault-offline-wallet/id6819590183" aria-label="Card Vault on the App Store">App Store</a>
-    </div>
-  </section>
-
-  <section class="ga-app">
-    <div class="ga-top">
-      <img src="giftcardvault.jpg" width="64" height="64" alt="" />
-      <div>
+    </section>
+    <section class="app gv">
+      <a class="view" href="https://giftcardvault.yourcardjourney.store/" aria-label="See Gift Card Vault in action">
+        <video src="giftcardvault.mp4" poster="giftcardvault.jpg" width="324" height="676" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+      </a>
+      <div class="info">
+        <svg class="art" viewBox="-137 -152 274 265" aria-hidden="true"><use href="#a-gv"/></svg>
         <h2>Gift Card Vault</h2>
-        <p>Gift card codes and expiry dates, offline and encrypted.</p>
+        <p>Every gift card, one vault.</p>
+        <a class="get" href="https://play.google.com/store/apps/details?id=com.yourcardjourney.giftcardvault" aria-label="Gift Card Vault on Google Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34a853" d="M3.6 2.2 13.8 12 3.6 21.8c-.4-.2-.6-.6-.6-1.1V3.3c0-.5.2-.9.6-1.1Z"/><path fill="#fbbc04" d="m17.5 8.3 3.2 1.8c.9.5.9 1.8 0 2.3l-3.2 1.8-3.7-2.2Z"/><path fill="#4285f4" d="M13.8 12 3.6 2.2 17.5 8.3Z"/><path fill="#ea4335" d="M13.8 12 17.5 15.7 3.6 21.8Z"/></svg>Google Play</a>
+        <a class="get" href="https://apps.apple.com/in/app/gift-card-offline-wallet/id6819600154" aria-label="Gift Card Vault on the App Store"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8 2.2-1.3 3.1-2.5c1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1ZM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.2.1 2.4-.6 3.1-1.5Z"/></svg>App Store</a>
+        <a class="more" href="https://giftcardvault.yourcardjourney.store/" aria-label="See more of Gift Card Vault">See more<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
-    </div>
-    <div class="ga-get">
-      <a href="https://play.google.com/store/apps/details?id=com.yourcardjourney.giftcardvault" aria-label="Gift Card Vault on Google Play">Google Play</a>
-      <a href="https://apps.apple.com/in/app/gift-card-offline-wallet/id6819600154" aria-label="Gift Card Vault on the App Store">App Store</a>
-    </div>
-  </section>
-
-  <section class="ga-app">
-    <div class="ga-top">
-      <img src="ministatement.jpg" width="64" height="64" alt="" />
-      <div>
+    </section>
+    <section class="app ms">
+      <a class="view" href="https://ministatement.yourcardjourney.store/" aria-label="See ministatement in action">
+        <video src="ministatement.mp4" poster="ministatement.jpg" width="324" height="676" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+      </a>
+      <div class="info">
+        <svg class="art" viewBox="-168 -165 336 325" aria-hidden="true"><use href="#a-ms"/></svg>
         <h2>ministatement</h2>
-        <p>Credit card news, offers and devaluations in short reads.</p>
+        <p>Credit card news, in a few lines.</p>
+        <a class="get" href="https://play.google.com/store/apps/details?id=com.yourcardjourney.ministatement" aria-label="ministatement on Google Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34a853" d="M3.6 2.2 13.8 12 3.6 21.8c-.4-.2-.6-.6-.6-1.1V3.3c0-.5.2-.9.6-1.1Z"/><path fill="#fbbc04" d="m17.5 8.3 3.2 1.8c.9.5.9 1.8 0 2.3l-3.2 1.8-3.7-2.2Z"/><path fill="#4285f4" d="M13.8 12 3.6 2.2 17.5 8.3Z"/><path fill="#ea4335" d="M13.8 12 17.5 15.7 3.6 21.8Z"/></svg>Google Play</a>
+        <!-- App Store: when Apple approves it, use https://apps.apple.com/in/app/id6834515288 -->
+        <span class="get soon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8 2.2-1.3 3.1-2.5c1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1ZM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.2.1 2.4-.6 3.1-1.5Z"/></svg>App Store<i>Soon</i></span>
+        <a class="more" href="https://ministatement.yourcardjourney.store/" aria-label="See more of ministatement">See more<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
-    </div>
-    <div class="ga-get">
-      <a href="https://play.google.com/store/apps/details?id=com.yourcardjourney.ministatement" aria-label="ministatement on Google Play">Google Play</a>
-      <!-- When Apple approves it, swap this span for:
-           <a href="https://apps.apple.com/in/app/id6834515288" aria-label="ministatement on the App Store">App Store</a> -->
-      <span><b>App Store<small>Coming soon</small></b></span>
-    </div>
-  </section>
+    </section>
+  </div>
 
-  <p class="ga-foot">Shared by <a href="../">@YourCardJourney</a></p>
+  <p class="by">Shared by <a href="../">@YourCardJourney</a></p>
 </main>
 
+<script>
+  // Each phone plays only while it is on screen; with reduced motion it stays a still picture.
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: 0.4 });
+    document.querySelectorAll("video").forEach((v) => io.observe(v));
+  }
+</script>
 </body>
 </html>
