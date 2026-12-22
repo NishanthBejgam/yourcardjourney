@@ -45,6 +45,7 @@
 .pp-mark-gcv { background: linear-gradient(135deg, #22d3ee, #0e7490); }
 .pp-mark-ms  { background: #0b1a20; overflow: hidden; }
 .pp-mark-ap  { background: #0a8f5b; overflow: hidden; }
+.pp-mark-ek  { background: linear-gradient(135deg, #f4720d, #dc3a15 55%, #9c0f3c); overflow: hidden; }
 
 .pp h1 {
   margin: 0;
