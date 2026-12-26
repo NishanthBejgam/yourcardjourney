@@ -52,11 +52,19 @@
   <section class="pp-sec">
     <h2>What our server receives</h2>
     <p>
-      The app talks to one server of ours, over a secure (HTTPS) connection. It gets the IPO information from there, and only an active plan opens it. For that the server receives:
+      The app talks to one server of ours, over a secure (HTTPS) connection. It gets the IPO information from there, and only a running free month or an active plan opens it. For that the server receives:
     </p>
     <ul>
-      <li><b>The purchase code from Google Play.</b> We ask Google whether the
-        plan is active. We keep a one-way code made from it, the kind of plan,
+      <li><b>A code that stands for your phone.</b> Android gives this app its own
+        id on your phone. The app turns it into a code that cannot be turned
+        back, and sends only the code. We scramble it once more and keep it with
+        the day your free month started and the day it ends, so that each phone
+        gets one free month. It stays the same if you uninstall the app and
+        changes if you reset the phone. It is not your phone number, not the
+        IMEI and not an advertising ID, and we do not keep it together with
+        your purchases.</li>
+      <li><b>The purchase code from Google Play,</b> if you bought a plan. We ask
+        Google whether the plan is active. We keep a one-way code made from it, the kind of plan,
         its state and its end date.</li>
       <li><b>A random number the app makes for your phone.</b> It limits one
         purchase to the buyer's own phones. It is not your phone number and
@@ -87,7 +95,7 @@
   <section class="pp-sec">
     <h2>Buying a plan</h2>
     <p>
-      Plans are bought through Google Play. Google Play handles the payment; we never see your payment details.
+      The free month asks for no payment and does not involve Google Play. After it, plans are bought through Google Play. Google Play handles the payment; we never see your payment details.
     </p>
   </section>
 
@@ -122,7 +130,7 @@
   <section class="pp-sec">
     <h2>Deleting your data</h2>
     <p>
-      Uninstall the app and everything it saved on your phone is deleted. To have the plan record on our server deleted too, write to us from the address below with your Google Play order number. We keep plan records only as long as we need them to check a plan or answer a payment question.
+      Uninstall the app and everything it saved on your phone is deleted. To have the plan record on our server deleted too, write to us from the address below with your Google Play order number. We keep plan records only as long as we need them to check a plan or answer a payment question. The code of your free month stays on our server, because it is how we know that a phone has had its month. It holds no name, and we cannot tell which one is yours.
     </p>
   </section>
 
