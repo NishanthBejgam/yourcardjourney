@@ -27,10 +27,10 @@
       </span>
       <div>
         <h1>Privacy Policy</h1>
-        <p class="pp-sub">Ek RuPay for Android</p>
+        <p class="pp-sub">Ek RuPay for Android and iPhone</p>
       </div>
     </div>
-    <p class="pp-date">Last updated 22 December 2026</p>
+    <p class="pp-date">Last updated 27 December 2026</p>
   </header>
 
   <div class="pp-lede">
@@ -38,7 +38,7 @@
     <p>
       The app keeps your RuPay cards and RuPay accounts in an encrypted vault
       on your phone, and helps you redeem your cards' benefits on the RuPay
-      Select and RuPay Ekaa websites. This page explains exactly what stays on
+      Select, RuPay Platinum and RuPay Ekaa websites. This page explains exactly what stays on
       your phone and what goes where when you redeem, in plain words.
     </p>
   </div>
@@ -58,9 +58,11 @@
       Your cards, your RuPay usernames and passwords, the vouchers you
       collected and your settings are stored in one file in the app's private
       storage, encrypted with a key made from the master password you choose.
-      We do not know that password and cannot recover it. The file is not
-      backed up to Google Drive. Screenshots, screen recordings and the
-      recent-apps preview are blocked while the app is open.
+      We do not know that password and cannot recover it. The file is kept
+      out of your phone's cloud backup (Google Drive on Android, iCloud on
+      iPhone). On Android, screenshots, screen recordings and the recent-apps
+      preview are blocked while the app is open. On iPhone, the app is covered
+      in the app switcher.
     </p>
   </section>
 
@@ -72,7 +74,8 @@
       connections:
     </p>
     <ul>
-      <li><b>RuPay Select or RuPay Ekaa website</b> (rupayselect.truztee.com,
+      <li><b>RuPay Select, RuPay Platinum or RuPay Ekaa website</b>
+        (rupayselect.truztee.com, rupayplatinum.truztee.com,
         rupayekaa.truztee.com). When you sign in, the app types your saved
         RuPay username and password into RuPay's own login page; you type the
         captcha. While you are signed in, the app reads your cards, open
@@ -97,13 +100,14 @@
   <section class="pp-sec">
     <h2>Scanning and tapping a card</h2>
     <p>
-      <b>Camera</b> is used only while you scan a card, and Android asks you
-      first. Each frame is read on your phone to find the card's details and
-      then discarded: nothing is photographed, recorded, stored or sent. The
-      text reading is done by Google's ML Kit, on the phone; ML Kit may send
+      <b>Camera</b> is used only while you scan a card, and your phone asks
+      you first. Each frame is read on your phone to find the card's details and
+      then discarded: nothing is photographed, recorded, stored or sent. On
+      iPhone the text is read by the iPhone itself and nothing is sent. On
+      Android it is read by Google's ML Kit, on the phone; ML Kit may send
       Google anonymous usage figures (such as how long a scan took), never
-      pictures or card details. <b>NFC</b> reads a card's number and expiry
-      from its chip when you tap it, on the phone only.
+      pictures or card details. <b>NFC</b>, on Android only, reads a card's
+      number and expiry from its chip when you tap it, on the phone only.
     </p>
   </section>
 
@@ -119,8 +123,9 @@
   <section class="pp-sec">
     <h2>Buying the app</h2>
     <p>
-      Ek RuPay is bought through Google Play. Google Play handles the payment;
-      we never see your Google Play payment details.
+      Ek RuPay is bought once, through Google Play or the App Store. The store
+      handles the payment; we never see your payment details. There is nothing
+      to buy inside the app.
     </p>
   </section>
 
@@ -128,10 +133,12 @@
     <h2>Permissions</h2>
     <p>
       Internet, only for the RuPay website and the payment pages above.
-      Camera, only while scanning a card. NFC, only while tapping a card.
-      Fingerprint, only to show your phone's own fingerprint prompt if you
-      turn fingerprint unlock on; Android never shares a fingerprint with an
-      app. No contacts, location, microphone, SMS or storage permission.
+      Camera, only while scanning a card. NFC, on Android, only while tapping a
+      card. Fingerprint, Face ID or Touch ID, only to show your phone's own
+      prompt if you turn that unlock on: your fingerprint or face never
+      reaches the app. Your master password is then kept in the phone's secure
+      store (the Keychain on iPhone) and released only on a match. Turning it
+      off deletes it. No contacts, location, microphone, SMS or storage permission.
     </p>
   </section>
 
@@ -146,8 +153,8 @@
   <section class="pp-sec">
     <h2>Deleting your data</h2>
     <p>
-      Uninstall the app and everything it stored on your phone is deleted. We
-      keep no copy. Your RuPay account and its history are held by RuPay's
+      Turn off fingerprint, Face ID or Touch ID unlock, then uninstall the app:
+      everything it stored on your phone is deleted. We keep no copy. Your RuPay account and its history are held by RuPay's
       website, not by us.
     </p>
   </section>
